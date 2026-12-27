@@ -19,6 +19,13 @@ export default function App() {
   );
   const [light, setLight] = useState(() => preference("theme") === "light");
   useEffect(() => {
+    // On direct links the browser can resolve the fragment before React mounts.
+    const section = document.getElementById(location.hash.slice(1));
+    if (section?.matches("main > section")) {
+      section.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
+  useEffect(() => {
     const lang = fr ? "fr" : "en",
       theme = light ? "light" : "dark";
     document.documentElement.lang = lang;
@@ -43,8 +50,11 @@ export default function App() {
   }
   return (
     <>
+      <a className="skip" href="#content">
+        {fr ? "Aller au contenu" : "Skip to content"}
+      </a>
       <Navbar {...{ fr, light, switchLang }} toggle={() => setLight(!light)} />
-      <main>
+      <main id="content" tabIndex={-1}>
         <Home fr={fr} />
         <Projects fr={fr} />
         <About fr={fr} />

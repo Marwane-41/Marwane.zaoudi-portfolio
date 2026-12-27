@@ -27,18 +27,39 @@ export function Contact({ fr }) {
           <h2>{fr ? "Me contacter" : "Get in touch"}</h2>
           <Social full />
         </div>
-        <form onSubmit={submit}>
+        <form
+          onSubmit={submit}
+          onChange={() => {
+            if (status > 1) setStatus(0);
+          }}
+        >
           <label>
             {fr ? "Nom" : "Name"}
-            <input name="name" autoComplete="name" required />
+            <input
+              name="name"
+              autoComplete="name"
+              required
+              readOnly={status === 1}
+            />
           </label>
           <label>
             Email
-            <input type="email" name="email" autoComplete="email" required />
+            <input
+              type="email"
+              name="email"
+              autoComplete="email"
+              required
+              readOnly={status === 1}
+            />
           </label>
           <label>
             Message
-            <textarea name="message" rows="4" required />
+            <textarea
+              name="message"
+              rows="4"
+              required
+              readOnly={status === 1}
+            />
           </label>
           <button className="btn" disabled={status === 1}>
             {fr ? "Envoyer" : "Send message"}
