@@ -1,35 +1,74 @@
-import { RevealOnScroll } from "../RevealOnScroll";
-
-export const Home = () => { 
-
-    return <section id = "home" className="min-h-screen flex items-center justify-center relative">
-
-        <RevealOnScroll>
-        <div className="text-center z-10 px-3">
-            <h1 className="text-5xl md:text-8xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-purple-300 bg-clip-text text-transparent leading-right">
-                Hi, I am Marwane</h1>
-
-
-            <p className="text-grey-400 text-lg mb-8 mx-w-lg mx-auto">
-                
-            </p>
-            <div className="flex justify-center space-x-4">
-                <a href="#projects" className="bg-blue-500 text-white py-3 px-6 rounded font-medium transition relative overflow-hidden hover:-translate-y-0.5 
-                hover:shadow-[0_0_15px-rgba(59, 130, 246, 0.4)]"> 
-                    View projects
-                </a>
-
-                <a href="#contact" className="border border-blue-500/50 text-blue-500 py-3 px-6 rounded font-medium transition-all duration-200
-             hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:bg-blue-500/10
-             motion-reduce:transform-none motion-reduce:shadow-none"> 
-                    Contact me 
-                </a>
-                <button>
-
-                </button>
-            </div>
+import { Github, Linkedin, Mail, Download, MapPin } from "lucide-react";
+import { Terrain } from "../Terrain";
+export function Social({ full = false }) {
+  return (
+    <div className="social">
+      {[
+        [Github, "GitHub", "https://github.com/Marwane-41"],
+        [Linkedin, "LinkedIn", "https://www.linkedin.com/in/marwane-zaoudi/"],
+        [Mail, "Email", "mailto:zaoudimarwane5@gmail.com"],
+      ].map((entry) => {
+        const [Icon, name, url] = entry;
+        return (
+          <a key={name} href={url} aria-label={name} title={name}>
+            <Icon />
+            {full && (name === "Email" ? url.slice(7) : name)}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+export function Home({ fr }) {
+  return (
+    <section id="home">
+      <div className="wrap hero">
+        <div className="intro">
+          <div className="status">
+            <i />
+            {fr
+              ? "Disponible pour un stage · Été 2027"
+              : "Available for Summer 2027 internships"}
+          </div>
+          <h1>
+            Marwane Zaoudi<span>.</span>
+          </h1>
+          <h2>
+            {fr ? "Étudiant en informatique" : "Computer Science Student"}{" "}
+            <b>|</b>{" "}
+            {fr
+              ? "Ingénierie des données et apprentissage automatique"
+              : "Data Engineering & Machine Learning"}
+          </h2>
+          <p>
+            {fr
+              ? "En troisième année à l’Université Hassan II de Casablanca, je construis des pipelines de données, expérimente avec des modèles prédictifs et développe des applications web."
+              : "I’m a third-year student at Université Hassan II in Casablanca. I build data pipelines, experiment with machine learning models and turn real datasets into practical applications."}
+          </p>
+          <div className="actions">
+            <a
+              className="btn"
+              href={
+                import.meta.env.BASE_URL +
+                "Marwane-Zaoudi-" +
+                (fr ? "FR" : "EN") +
+                ".pdf"
+              }
+              download
+            >
+              <Download />
+              {fr ? "Télécharger le CV" : "Download CV"}
+            </a>
+            <Social />
+          </div>
         </div>
-
-        </RevealOnScroll>
-    </section>;
-};
+        <div className="landscape">
+          <Terrain />
+          <small>
+            <MapPin /> Casablanca, {fr ? "Maroc" : "Morocco"}
+          </small>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,40 +1,84 @@
-import { useEffect } from "react"
-
-export const Navbar = ({menuOpen, setMenuOpen}) => {
-
-    useEffect(()=> {
-        document.body.style.overflow = menuOpen ? "hidden": "";
-    }, [menuOpen]);
-
-    return (
-        <nav className="fixed top-0 w-full z-40 bg-[rgba(10, 10, 10, 0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
-
-            <div className="max-w-5xl mx-auto px-4">
-
-                <div className="flex justify-between items-center h-16">
-                    <a href="#home" className="font-mono text-xl font-bold text-white">
-
-                    Marwane<span className="text-blue-500">/Zaoudi</span>
-                    </a>
-
-                    <div className="w-7 h-5 relative cursor-pointer z-40 md:hidden" 
-                    onClick={()=> setMenuOpen((prev)=> !prev)}>
-                    &#9776;
-                    </div>
-
-
-                    <div className="hidden md:flex items-center space-x-8">
-                        <a href="#home" className="text-gray-300 hove:text-white transition-colors">  Home </a>
-                        <a href="#about" className="text-gray-300 hove:text-white transition-colors">  About </a>
-                        <a href="#projects" className="text-gray-300 hove:text-white transition-colors">  Projects </a>
-                        <a href="#contact" className="text-gray-300 hove:text-white transition-colors">  Contact </a>
-
-                    </div>
-                </div>
-            </div>
-
+import { useState, useRef, useEffect } from "react";
+import { Menu, X, Sun, Moon, Globe2 } from "lucide-react";
+export function Navbar({ fr, light, switchLang, toggle }) {
+  const [open, setOpen] = useState(false),
+    [active, setActive] = useState("home");
+  const trigger = useRef(null);
+  const labels = fr
+    ? ["Accueil", "Projets", "À propos", "Compétences", "Contact"]
+    : ["Home", "Projects", "About", "Skills", "Contact"];
+  useEffect(() => {
+    function update() {
+      const current = [...document.querySelectorAll("main>section")]
+        .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.36)
+        .pop();
+      setActive(
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+          ? "contact"
+          : current?.id || "home",
+      );
+    }
+    update();
+    window.addEventListener("scroll", update);
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    <header
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          setOpen(false);
+          trigger.current.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="wrap bar">
+        <a
+          className="brand"
+          href="#home"
+          aria-label="Marwane Zaoudi"
+          onClick={() => setOpen(false)}
+        >
+          MZ<span>.</span>
+        </a>
+        <div className="controls">
+          <button onClick={switchLang} aria-label={fr ? "English" : "Français"}>
+            <Globe2 />
+            {fr ? "EN" : "FR"}
+          </button>
+          <button
+            aria-label={fr ? "Mode clair" : "Light mode"}
+            aria-pressed={light}
+            onClick={toggle}
+          >
+            {light ? <Moon /> : <Sun />}
+          </button>
+          <button
+            className="menu"
+            ref={trigger}
+            aria-expanded={open}
+            aria-controls="nav"
+            aria-label="Menu"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+        <nav id="nav" data-open={open}>
+          {["home", "projects", "about", "skills", "contact"].map((id, i) => (
+            <a
+              key={id}
+              href={"#" + id}
+              aria-current={active === id ? "location" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {labels[i]}
+            </a>
+          ))}
         </nav>
-
-       
-    ) 
+      </div>
+    </header>
+  );
 }

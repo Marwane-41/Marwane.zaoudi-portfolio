@@ -1,144 +1,113 @@
-import { RevealOnScroll } from "../RevealOnScroll";
-
-export const Projects = () => {
-
-return <section id = "projects" className="min-h-screen flex items-center justify-center py-20">
-    <RevealOnScroll>
-
-    <div className="max-w-5xl mx-auto px-4"> 
-
-        <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center"> 
-            Featured Projects 
-        </h2>
-
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all">
-                <h3 className="text-xl font-bold mb-1 "> LandlordHub </h3>
-                <p className="text-gray-400 mb-4"> A MERN full stack property management web application. </p>
-
-                <div className="flex flex-wrap gap-2"> 
-                    {["REACT", " NODE ", "MONGODB", "EXPRESS"].map((tech,key)=> (
-                        <span key={key}
-                        className="bg-blue-500/10 text-blue-500 py-1 px-4 rounded-full text-md hover:bg-blue-500/20 
-                         hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all ">
-                        {tech}
-                        </span>
-                    ))}                
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-4"> 
-                    <a href="https://github.com/Marwane-41/LandlordHub"
-                        target= "_blank"
-                    className="text-blue-400 hover:text-blue-300 transition-colors my-4">  View Project  </a>
-                </div>
-
-            </div>
-
-
-
-
-
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all">
-                <h3 className="text-xl font-bold mb-1 "> Fresh Start </h3>
-                <p className="text-gray-400 mb-4"> An ongoing freelance initiative I founded to help small, underrepresented local businesses create or modernize their online presence </p>
-
-                <div className="flex flex-wrap gap-2"> 
-                    {["React", " CSS TAILWIND ", "JavaScript"].map((tech,key)=> (
-                        <span key={key}
-                        className="bg-blue-500/10 text-blue-500 py-1 px-4 rounded-full text-md hover:bg-blue-500/20 
-                         hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all ">
-                        {tech}
-                        </span>
-                    ))}                
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-4"> 
-                    <a href="https://github.com/Marwane-41/Fresh-Start"
-                        target= "_blank"
-                    className="text-blue-400 hover:text-blue-300 transition-colors my-4">  View Project  </a>
-                </div>
-
-            </div>
-
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all">
-                <h3 className="text-xl font-bold mb-1 "> Cookistry </h3>
-                <p className="text-gray-400 mb-4"> A cooking website that caters to all skills levels it helps everyone  </p>
-
-                <div className="flex flex-wrap gap-2"> 
-                    {["React","CSS TAILWIND ", "Next.js" , "Vercel" ].map((tech,key)=> (
-                        <span key={key}
-                        className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-md hover:bg-blue-500/20 
-                         hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all ">
-                        {tech}
-                        </span>
-                    ))}                
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-4"> 
-                    <a href="https://github.com/Ekkiddle/cookistry" 
-                    target="_blank" 
-                    rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors my-4">  View Project  </a>
-                </div>
-
-            </div>
-
-
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all">
-                <h3 className="text-xl font-bold mb-1 "> Uni Sports </h3>
-                <p className="text-gray-400 mb-5"> A rental equipment and an outdoor activity booking interface that facilitates the task for university student </p>
-
-                <div className="flex flex-wrap gap-2"> 
-                    {["JavaScript", " HTML ", "CSS", "Node.JS ","Express.js"].map((tech,key)=> (
-                        <span key={key}
-                        className=" bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full  text-md hover:bg-blue-500/20 
-                         hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all ">
-                        {tech}
-                        </span>
-                    ))}                
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-4"> 
-                    <a href="https://github.com/karanjot-bassi/UniSports" 
-                    className="text-blue-400 hover:text-blue-300 transition-colors my-4">  View Project  </a>
-                </div>
-
-            </div>
-
-            <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all">
-                <h3 className="text-xl font-bold mb-1 ">  MyPortfolio  </h3>
-                <p className="text-gray-400 mb-4"> The website you are navigating right now :)</p>
-
-                <div className="flex flex-wrap gap-2"> 
-                    {["React", " CSS TAILWIND ", "JavaScript"].map((tech,key)=> (
-                        <span key={key}
-                        className="bg-blue-500/10 text-blue-500 py-1 px-4 rounded-full text-md hover:bg-blue-500/20 
-                         hover:shadow-[0_2px_8px_rgba(59,130,246,0.1) transition-all ">
-                        {tech}
-                        </span>
-                    ))}                
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-4"> 
-                    <a href="https://github.com/Marwane-41/Portfolio"
-                        target= "_blank"
-                    className="text-blue-400 hover:text-blue-300 transition-colors my-4">  View Project  </a>
-                </div>
-
-            </div>
-
-
-            
-
+import { useRef, useState } from "react";
+import { ArrowUpRight, Github, X } from "lucide-react";
+import { projects, sales } from "../../projects";
+import { Artwork } from "../Artwork";
+const archive = [
+  ["Fresh Start", "Marwane-41/Fresh-Start"],
+  ["Cookistry", "Ekkiddle/cookistry"],
+  ["Uni Sports", "karanjot-bassi/UniSports"],
+  ["Portfolio", "Marwane-41/Marwane.zaoudi-portfolio"],
+];
+function Comparison({ fr }) {
+  function mean(start) {
+    return (
+      sales.slice(start, start + 28).reduce((a, b) => a + b) / 28
+    ).toLocaleString(fr ? "fr" : "en", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
+  }
+  return (
+    <figure>
+      <figcaption>
+        {fr
+          ? "Chiffre d’affaires quotidien moyen, toutes régions confondues, sur les 28 jours avant et à partir du 15 janvier 2021 (prix de 3 à 5 $)."
+          : "Average daily revenue across all regions in the 28 days before and the 28 days starting January 15, 2021, when the price rose from $3 to $5."}
+      </figcaption>
+      {[0, 28].map((start, i) => (
+        <div key={start}>
+          {(fr ? ["Avant", "Après"] : ["Before", "After"])[i]} · {mean(start)}
+          <div className="meter" style={{ width: i ? "100%" : "74.36%" }} />
         </div>
-
-        
-    </div>
-
-
-    </RevealOnScroll>
-
-    </section> 
-
-};
+      ))}
+    </figure>
+  );
+}
+export function Projects({ fr }) {
+  const list = projects(fr),
+    dialog = useRef(null);
+  const [index, select] = useState(0);
+  const item = list[index];
+  return (
+    <section id="projects">
+      <div className="wrap">
+        <h2>{fr ? "Projets à la une" : "Featured Projects"}</h2>
+        <div className="cards">
+          {list.map(({ url, title, stack, summary }, i) => (
+            <article key={url}>
+              <Artwork index={i} />
+              <div className="body">
+                <h3>
+                  <button
+                    aria-haspopup="dialog"
+                    onClick={() => {
+                      select(i);
+                      dialog.current.showModal();
+                    }}
+                  >
+                    {title}
+                    <ArrowUpRight />
+                  </button>
+                </h3>
+                <p>{summary}</p>
+                <div className="tags">
+                  {stack.split(", ").map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+                <a href={url}>
+                  <Github /> GitHub
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <details>
+          <summary>{fr ? "Autres projets" : "More projects"}</summary>
+          {archive.map(([title, path]) => (
+            <a key={path} href={"https://github.com/" + path}>
+              {title} ↗
+            </a>
+          ))}
+        </details>
+        <dialog
+          ref={dialog}
+          aria-labelledby="title"
+          onClick={(e) => {
+            if (e.target === dialog.current) dialog.current.close();
+          }}
+        >
+          <div className="body">
+            <button
+              className="close"
+              aria-label={fr ? "Fermer" : "Close"}
+              onClick={() => dialog.current.close()}
+            >
+              <X />
+            </button>
+            <h3 id="title">{item.title}</h3>
+            <p>{item.stack}</p>
+            <h4>{fr ? "Ma contribution" : "My contribution"}</h4>
+            <p>{item.detail}</p>
+            {index === 1 && <Comparison fr={fr} />}
+            <a href={item.url} className="btn">
+              <Github />
+              {fr ? "Voir sur GitHub" : "View on GitHub"}
+            </a>
+          </div>
+        </dialog>
+      </div>
+    </section>
+  );
+}

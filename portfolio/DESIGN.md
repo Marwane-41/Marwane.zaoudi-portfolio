@@ -1,0 +1,2 @@
+# Data landscapes
+Use an open split composition with a plotted terrain opposite the name. Copper marks actions and plotted points, green signals availability. Use charcoal or warm paper, Outfit headings, readable system text and small monospace annotations. Let the work introduce its own colors through a route map, sales plot and architectural geometry. Keep navigation and reading surfaces quiet. Stack content on phones and respect reduced motion.
