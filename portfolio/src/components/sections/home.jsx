@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Download, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowDown, MapPin } from "lucide-react";
 import { Terrain } from "../Terrain";
 export function Social({ full = false }) {
   return (
@@ -46,18 +46,9 @@ export function Home({ fr }) {
               : "I’m a third-year student at Université Hassan II in Casablanca. I build data pipelines, experiment with machine learning models and turn real datasets into practical applications."}
           </p>
           <div className="actions">
-            <a
-              className="btn"
-              href={
-                import.meta.env.BASE_URL +
-                "Marwane-Zaoudi-" +
-                (fr ? "FR" : "EN") +
-                ".pdf"
-              }
-              download
-            >
-              <Download />
-              {fr ? "Télécharger le CV" : "Download CV"}
+            <a className="btn" href="#projects">
+              {fr ? "Voir mes projets" : "View projects"}
+              <ArrowDown />
             </a>
             <Social />
           </div>

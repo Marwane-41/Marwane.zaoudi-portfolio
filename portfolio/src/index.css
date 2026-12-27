@@ -606,3 +606,18 @@ figcaption {
     font-size: 0;
   }
 }
+@media (min-width: 801px) {
+  #about .split {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 7%;
+  }
+  .experience {
+    padding-top: 12px;
+  }
+}
+.experience h3 {
+  margin-bottom: 20px;
+}
+.experience h3:not(:first-child) {
+  margin-top: 32px;
+}
